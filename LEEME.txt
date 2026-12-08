@@ -1,0 +1,42 @@
+COMPROBADOR DE ENLACES SEGUROS | SAFE LINK CHECKER — versión inicial PWA
+=======================================
+
+QUÉ INCLUYE
+- Interfaz adaptable a Android y PC.
+- Análisis local de la estructura visible de una URL.
+- Historial guardado en el navegador del dispositivo.
+- Copiar o compartir un informe.
+- Caché básica para volver a abrir la aplicación sin conexión después de la primera visita.
+
+IMPORTANTE
+Esta versión NO visita las URLs y NO consulta VirusTotal, Google Safe Browsing, URLhaus, DNS ni certificados.
+NO sigue redirecciones ni inspecciona páginas o archivos.
+Un resultado "SIN INDICADORES OBVIOS" NO significa que el enlace sea seguro.
+Las reglas heurísticas pueden producir falsos positivos y falsos negativos.
+
+INSTALACIÓN
+Para que Android permita instalarla como aplicación PWA, los archivos deben servirse desde un sitio HTTPS.
+No basta con abrir index.html desde el administrador de archivos: el service worker y la instalación PWA requieren HTTPS (o localhost).
+
+Forma sencilla:
+1. Publica el contenido de esta carpeta en un alojamiento estático HTTPS (por ejemplo, GitHub Pages o Netlify).
+2. Abre la dirección HTTPS en Chrome para Android.
+3. Menú ⋮ > "Instalar aplicación" o "Añadir a pantalla principal" (el texto puede variar).
+4. Repite en el teléfono de tu esposa.
+5. En PC, abre la misma dirección en Chrome o Edge y utiliza el icono de instalación de la barra de direcciones o el menú del navegador.
+
+PRIVACIDAD
+- La URL introducida no se transmite por la aplicación.
+- El historial se guarda en localStorage del navegador y no se sincroniza automáticamente entre dispositivos.
+- No pegues enlaces con códigos privados en verificadores públicos de terceros.
+- Esta PWA no sustituye a un antivirus ni a la protección del navegador.
+
+ARCHIVOS
+index.html       Interfaz
+styles.css       Diseño adaptable
+app.js           Analizador local
+manifest.webmanifest  Metadatos PWA
+sw.js            Caché offline
+icon.svg         Icono vectorial
+icon-192.png     Icono PWA 192x192
+icon-512.png     Icono PWA 512x512
